@@ -1,0 +1,40 @@
+{
+ "id": "w1s2",
+ "name": "Hall of the River Stones",
+ "theme": "temple",
+ "music": "sanctuary",
+ "par": 100,
+ "power_note": "Plates and gates",
+ "rows": [
+  "###################",
+  "#K....#.....#....A#",
+  "#.###.#.###.#.###.#",
+  "#.#.............#.#",
+  "#.#.##.#####.##.#.#",
+  "#......#...#......#",
+  "###.##.#.S.#.##.###",
+  "#...##.##G##.##...#",
+  "#.#.....   .....#.#",
+  "#.####.#X#.#.####.#",
+  "#......#P#.#......#",
+  "#.###.##.#.##.###.#",
+  "#L....z..c..m....E#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "River stones still answer the old seals. Push one onto a seal and its gate will yield."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "An Emerald Lotus will take a blow in your place."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Min-Hapi",
+   "text": "You moved what seemed immovable. It was only resting on conditions."
+  }
+ ]
+}

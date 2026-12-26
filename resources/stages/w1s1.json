@@ -1,0 +1,46 @@
+{
+ "id": "w1s1",
+ "name": "The Lotus Causeway",
+ "theme": "nile",
+ "music": "sanctuary",
+ "par": 75,
+ "power_note": "Radiance",
+ "rows": [
+  "###################",
+  "#A.......#.......C#",
+  "#.##.###.#.###.##.#",
+  "#.................#",
+  "#.##.#.#####.#.##.#",
+  "#....#...#...#....#",
+  "####.###.#.###.####",
+  " ....#..c z..#.... ",
+  "####.#.#####.#.####",
+  "#........#........#",
+  "#.##.###.#.###.##.#",
+  "#..#.....K.....#..#",
+  "##.#.#.#####.#.#.##",
+  "#....#...#...#....#",
+  "#A.......S.......E#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Little spark, you are awake. The Nile Sanctuary has been folded into a labyrinth."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Its Logos Sparks were scattered to hold it shut. Gather every one and the way opens."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "A Radiant Ankh turns the hunters to your mercy for a short while. Hold a turn early; Khepru will take it."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Min-Hapi",
+   "text": "One causeway remembers it is a road, and not a cage."
+  }
+ ]
+}

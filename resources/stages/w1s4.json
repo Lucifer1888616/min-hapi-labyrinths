@@ -1,0 +1,41 @@
+{
+ "id": "w1s4",
+ "name": "Sanctum of the Hidden Flame",
+ "theme": "sanctum",
+ "music": "sanctum",
+ "par": 130,
+ "power_note": "Discernment and Equilibrium",
+ "rows": [
+  "###################",
+  "#K...#.....#.....A#",
+  "#.##.#.###.#.###.##",
+  "#.........2.......#",
+  "#.##.##.###.##.##.#",
+  "#..#.#...m...#.#..#",
+  "##.#.#.##W##.#.#.##",
+  "#....#.#SCF#.#....#",
+  "#.##...#####...##.#",
+  "#.#..#...c...#..#.#",
+  "#.#.##.#.#.#.##.#.#",
+  "#......#.5.#......#",
+  "#~####.##.##.####~#",
+  "#A~~~...z#v...~~~E#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Not every wall here is a wall. The Eye of Discernment shows which."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Sacred fire burns below. Take the Hand of Equilibrium before you walk in it."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Min-Hapi",
+   "text": "The Sanctum is quiet. Something beneath it is not. Go gently, Khepru."
+  }
+ ]
+}

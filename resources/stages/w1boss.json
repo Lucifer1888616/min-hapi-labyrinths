@@ -1,0 +1,66 @@
+{
+ "id": "w1boss",
+ "name": "The Corrupted Scarab King",
+ "theme": "throne",
+ "music": "boss",
+ "par": 120,
+ "power_note": "Boss",
+ "boss_ankhs": [
+  [
+   1,
+   1
+  ],
+  [
+   17,
+   1
+  ]
+ ],
+ "rows": [
+  "####Y####Y####Y####",
+  "YA...............AY",
+  "#.##.##.#.#.##.##.#",
+  "#.##.##.#.#.##.##.#",
+  "Y........k........Y",
+  "#.##.#.#####.#.##.#",
+  "#....#...#...#....#",
+  "#.##.###.#.###.##.#",
+  "Y.................Y",
+  "#.##.#.#.#.#.#.##.#",
+  "#....#...#...#....#",
+  "#.####.#.#.#.####.#",
+  "YL.......K.......LY",
+  "####Y####Y####Y####"
+ ],
+ "intro": [
+  {
+   "who": "Scarab King",
+   "text": "I ROLLED THE SUN. NOW I ROLL ONLY THE SAME DAY, AGAIN AND AGAIN."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "The Black Cube has bound him. Do not hate him. Sun obelisks stand in the outer wall. Draw his charge down a road that ends in one, then step aside."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "While he is dazed, touch him. Three times will break the seal."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Scarab King",
+   "text": "...Morning? It is a different morning."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "The seal was made, and so it could be unmade. Keep this Fragment of the Logos, little one."
+  },
+  {
+   "who": "Khepru",
+   "text": "( a bright sun-glyph )  ...Mo-ther?"
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Not quite. You arose with me, as a song arises with a singer. That is enough to love you."
+  }
+ ]
+}

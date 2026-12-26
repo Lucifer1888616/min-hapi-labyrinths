@@ -1,0 +1,45 @@
+{
+ "id": "w1s3",
+ "name": "Garden of the Captive Ibis",
+ "theme": "garden",
+ "music": "garden",
+ "par": 110,
+ "power_note": "Compassion and Transformation",
+ "rows": [
+  "###################",
+  "#C.....#...#.....A#",
+  "#.####.#.#.#.####.#",
+  "#.#Z.#...3...#.Z#.#",
+  "#.##.#.#####.#.##.#",
+  "#.....z.....c.....#",
+  "#.###.##.#.##.###.#",
+  " ...#....K....#... ",
+  "#.#.#.##.#.##.#.#.#",
+  "#.#...#..4..#...#.#",
+  "#.###.#.###.#.###.#",
+  "#.....T..v..T.....#",
+  "#.###T###T###T###.#",
+  "#A..#.S.#E#.F.#..L#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Three of my hands open for you in this garden. Take the Hand of Compassion and the cages will answer."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Take the Hand of Transformation and the choking reeds become a path."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Ibis",
+   "text": "We had forgotten the cage had a door."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Compassion does not ask who deserves the key."
+  }
+ ]
+}
