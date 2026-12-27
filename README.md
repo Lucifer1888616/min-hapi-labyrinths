@@ -23,8 +23,8 @@ are not built. See `documentation/DEVLOG.md` for exactly what exists.
 
 ## Play
 
-Run `MinHapiLabyrinths.x86_64` (Linux) or `MinHapiLabyrinths.exe` (Windows).
-On Linux you may need `chmod +x MinHapiLabyrinths.x86_64` first.
+**Download** for Windows, macOS or Linux from [`downloads/`](downloads/), which
+also says how to start each one.
 
 | Action | Keyboard | Gamepad |
 |---|---|---|
@@ -45,7 +45,7 @@ python3 tools/build_stages.py   # regenerate stage JSON
 python3 tools/make_audio.py     # regenerate music and effects (numpy, ffmpeg)
 godot --headless --path . -s tools/export_models.gd   # .glb for Blender
 tools/test.sh                   # rules, stages, models, interface
-godot --headless --path . --export-release Linux      # or Windows
+godot --headless --path . --export-release Linux      # or Windows, macOS
 ```
 
 ## Layout

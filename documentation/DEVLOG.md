@@ -28,7 +28,8 @@
 
 ### Not verified
 - No person has played it. Difficulty and feel are untested.
-- Windows build: exported, never run. Steam Deck: never run.
+- Windows and macOS builds: exported, never run. Steam Deck: never run.
+  The macOS app is ad-hoc signed and not notarised.
 - Frame rate on real hardware (rendering load measured: up to ~500 draw calls,
   ~33k triangles).
 - Physical gamepads and simultaneous keyboard multiplayer (keyboards may ghost).
