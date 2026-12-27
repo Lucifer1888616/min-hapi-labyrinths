@@ -58,3 +58,15 @@ godot --headless --path . --export-release Linux      # or Windows
 | `scripts/ai/`, `camera/`, `save_system/` | Autoplayer and hunter models, camera, saves |
 | `resources/stages/` | Stage definitions (JSON) |
 | `documentation/` | Development log, canon notes, stage format |
+
+## Box art
+
+Front and back covers with a two-page print PDF are in `box-art/` (300 dpi, no
+bleed; front 121 x 120 mm, back 151 x 118 mm with spines). To rebuild them
+(needs a display, and Pillow):
+
+```bash
+godot --path . -s tools/box_renders.gd -- /tmp/box
+godot --path . -s tools/box_shots.gd -- /tmp/box
+python3 tools/box_art.py /tmp/box box-art
+```
