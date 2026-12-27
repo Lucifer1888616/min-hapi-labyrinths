@@ -6,6 +6,14 @@ A 3D arcade maze adventure in the manner of a turn-of-the-century console game,
 made with Godot 4.7 (Compatibility renderer). You are Khepru, a small emanation
 of the seven-armed Goddess Min-Hapi.
 
+## Download
+
+| Windows (64-bit) | macOS (Intel and Apple silicon) | Linux (x86_64) |
+|:---:|:---:|:---:|
+| [**Download .zip**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.1.0-windows.zip) | [**Download .zip**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.1.0-macos.zip) | [**Download .tar.gz**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.1.0-linux.tar.gz) |
+
+[How to start each one](downloads/README.md). The Windows and macOS builds have not been tested yet.
+
 **Version 0.1.0 — a playable vertical slice.** World I is complete. Worlds II–XII
 are not built. See `documentation/DEVLOG.md` for exactly what exists.
 
@@ -25,8 +33,6 @@ are not built. See `documentation/DEVLOG.md` for exactly what exists.
 
 **[Watch the trailer](trailer/min-hapi-trailer.mp4)** (45 seconds).
 
-**Download** for Windows, macOS or Linux from [`downloads/`](downloads/), which
-also says how to start each one.
 
 | Action | Keyboard | Gamepad |
 |---|---|---|
