@@ -23,6 +23,8 @@ are not built. See `documentation/DEVLOG.md` for exactly what exists.
 
 ## Play
 
+**[Watch the trailer](trailer/min-hapi-trailer.mp4)** (45 seconds).
+
 **Download** for Windows, macOS or Linux from [`downloads/`](downloads/), which
 also says how to start each one.
 
