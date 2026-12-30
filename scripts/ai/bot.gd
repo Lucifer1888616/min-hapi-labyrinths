@@ -86,8 +86,8 @@ func _nearest(a: Sim.Actor) -> Vector2i:
 			first[n] = f
 			if not (m is String) and _goal(sim.wrap_cell(s[0] + m)):
 				if f is String:
-					sim.toggle_phase()
-					return _nearest(a)
+					# A hunter in the way can block the shift; wait and try again.
+					return _nearest(a) if sim.toggle_phase() else Vector2i.ZERO
 				return f
 			queue.append(n)
 	if avoid_enemies:
@@ -101,6 +101,17 @@ func _boss_move(a: Sim.Actor) -> Vector2i:
 	var bp := b.pos()
 	if b.state == "stunned":
 		return _path(a, [sim.wrap_cell(b.cell)], Vector2.INF)
+	if b.kind == "thorn_sovereign":
+		# Take the hands first, then break the anchors.
+		var goals: Array = []
+		for c in sim.items:
+			if String(sim.items[c]).begins_with("shrine"):
+				goals.append(c)
+		if goals.is_empty():
+			for c in sim.items:
+				if sim.items[c] == "anchor":
+					goals.append(c)
+		return _path(a, goals, bp)
 	if b.state == "charge" or b.state == "telegraph":
 		# Get off the line of the charge.
 		var in_line: bool = (a.cell.x == b.cell.x and b.dir.x == 0) or (a.cell.y == b.cell.y and b.dir.y == 0)

@@ -7,7 +7,7 @@ const PALETTE := [["#", "Wall"], [".", "Spark"], [" ", "Floor"], ["K", "Start"],
 	["L", "Lotus"], ["S", "Scarab"], ["C", "Crystal"], ["F", "Cube fragment"], ["X", "Block"], ["P", "Plate A"], ["G", "Gate A"],
 	["Q", "Plate B"], ["H", "Gate B"], ["O", "Teleport"], ["W", "Illusory wall"], ["T", "Thorns"], ["~", "Sacred fire"],
 	["_", "Ice"], ["V", "Shifting wall"], ["a", "Reality A wall"], ["b", "Reality B wall"], ["Z", "Cage"], ["N", "Anchor"],
-	["Y", "Sun obelisk"], ["k", "Scarab King"], ["c", "Crimson Archon"], ["z", "Azure Sentinel"], ["v", "Violet Deceiver"],
+	["Y", "Sun obelisk"], ["k", "Scarab King"], ["t", "Thorn Sovereign"], ["c", "Crimson Archon"], ["z", "Azure Sentinel"], ["v", "Violet Deceiver"],
 	["m", "Amber Stalker"], ["g", "Martian Guard"], ["s", "Saturn Sphere"], ["e", "Hollow Echo"], ["w", "Mantid Watcher"],
 	["1", "Hand: Radiance"], ["2", "Hand: Discernment"], ["3", "Hand: Compassion"], ["4", "Hand: Transformation"],
 	["5", "Hand: Equilibrium"], ["6", "Hand: Continuity"], ["7", "Hand: Liberation"]]
@@ -16,7 +16,7 @@ const COLORS := {"#": Color(0.62, 0.45, 0.24), ".": Color(0.16, 0.16, 0.24), " "
 	"H": Color(0.2, 0.6, 0.75), "W": Color(0.4, 0.55, 0.8), "T": Color(0.45, 0.25, 0.5), "~": Color(0.85, 0.35, 0.05),
 	"_": Color(0.6, 0.85, 0.95), "Y": Color(0.95, 0.75, 0.3), "c": Color(0.8, 0.1, 0.15), "z": Color(0.15, 0.4, 0.9),
 	"v": Color(0.55, 0.2, 0.85), "m": Color(0.95, 0.55, 0.1), "g": Color(0.35, 0.55, 0.15), "s": Color(0.35, 0.35, 0.45),
-	"e": Color(0.25, 0.1, 0.35), "w": Color(0.45, 0.5, 0.2), "k": Color(0.3, 0.1, 0.45)}
+	"e": Color(0.25, 0.1, 0.35), "w": Color(0.45, 0.5, 0.2), "k": Color(0.3, 0.1, 0.45), "t": Color(0.2, 0.45, 0.2)}
 const W := 19
 const H := 15
 const CELL := 24
@@ -57,10 +57,10 @@ func stage() -> Stage:
 
 func paint(c: Vector2i) -> void:
 	var ch: String = PALETTE[brush][0]
-	if ch in ["K", "E", "k"]:
+	if ch in ["K", "E", "k", "t"]:
 		for row in grid:
 			for x in W:
-				if row[x] == ch:
+				if row[x] == ch or (ch in ["k", "t"] and row[x] in ["k", "t"]):
 					row[x] = " "
 	grid[c.y][c.x] = ch
 

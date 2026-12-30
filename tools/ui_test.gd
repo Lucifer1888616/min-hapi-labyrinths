@@ -118,6 +118,18 @@ func _run() -> void:
 		await finish_stage()
 	check(Save.done("w1boss") and int(Save.data.ng_plus) >= 1, "boss clear unlocks New Game+")
 
+	# World II, carrying straight on from World I.
+	for i in range(5, 10):
+		main.play_story(i)
+		await wait(0.3)
+		await finish_stage()
+	check(Save.done("w2boss"), "World II can be cleared")
+	main.world = 1
+	main.show_screen("stages")
+	await wait(0.3)
+	press("The Thorn Sovereign")
+	await wait(0.3)
+
 	main.endless = {"depth": 1, "score": 0, "seed": 5}
 	main.play_endless()
 	await wait(0.3)

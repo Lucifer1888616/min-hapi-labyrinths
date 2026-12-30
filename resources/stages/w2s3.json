@@ -1,0 +1,41 @@
+{
+ "id": "w2s3",
+ "name": "Pools of Clear Seeing",
+ "theme": "moon",
+ "music": "sanctum",
+ "par": 140,
+ "power_note": "Discernment and Equilibrium",
+ "rows": [
+  "###################",
+  "#K....#..~..#....A#",
+  "#.###.#.#~#.#.###.#",
+  "#.#...W.#~#.W...#.#",
+  "#.#.#####.#####.#.#",
+  "#.......2.........#",
+  "#~###.###.###.###~#",
+  "#~#S#.#.z.m.#.#C#~#",
+  "#~#W#.#.#W#.#.#W#~#",
+  "#~.......5.......~#",
+  "#.###.##.#.##.###.#",
+  "#.....#..F..#.....#",
+  "#.###.#.###.#.###.#",
+  "#A....~~~E~~~..v.L#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Moonlight shows the shape of things, not always their nature."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Look with the second hand. Walk the fire with the fifth."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Min-Hapi",
+   "text": "You saw through a wall and did not conclude that all walls are nothing. Good."
+  }
+ ]
+}

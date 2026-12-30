@@ -50,7 +50,7 @@ static func validate(stage: Stage) -> Dictionary:
 	for y in sim.h:
 		for x in sim.w:
 			var ch := stage.char_at(x, y)
-			if not Stage.ENEMIES.has(ch) and ch != "k":
+			if not Stage.ENEMIES.has(ch) and ch != "k" and ch != "t":
 				continue
 			var c := Vector2i(x, y)
 			if not reach.has(c):

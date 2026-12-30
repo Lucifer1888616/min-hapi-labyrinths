@@ -1,0 +1,45 @@
+{
+ "id": "w2s2",
+ "name": "Grove of the Open Hand",
+ "theme": "garden",
+ "music": "garden",
+ "par": 130,
+ "power_note": "Compassion and Transformation",
+ "rows": [
+  "###################",
+  "#C....T.....T....C#",
+  "#.###.#.###.#.###.#",
+  "#.#Z..#..3..#..Z#.#",
+  "#.#.###.#.#.###.#.#",
+  "#...#...#.#...#...#",
+  "###...v.z.c.g...###",
+  "#...#.#.###.#.#...#",
+  "#.#.#.#..4..#.#.#.#",
+  "#.#...##.#.##...#.#",
+  "#.###TT#.#.#TT###.#",
+  "#.....#..K..#.....#",
+  "#.###.#.###.#.###.#",
+  "#A..Z.....E....Z.A#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Those who tended this grove are shut in cages among their own thorns."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "One hand opens. One hand changes. Take both."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Gardener",
+   "text": "We planted the thorns to keep harm out. We forgot we were inside."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "A wall remembers its purpose less than you do."
+  }
+ ]
+}

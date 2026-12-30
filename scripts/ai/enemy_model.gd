@@ -5,7 +5,7 @@ extends Node3D
 const NAMES := {"crimson": "Crimson Archon", "azure": "Azure Sentinel", "violet": "Violet Deceiver",
 	"amber": "Amber Stalker", "guard": "Amphibinoid Guard", "watcher": "Mantid Watcher",
 	"sphere": "Saturnian Sphere", "echo": "Hollow Echo", "scarab_king": "Corrupted Scarab King",
-	"hunter": "Player Archon"}
+	"thorn_sovereign": "Thorn Sovereign", "hunter": "Player Archon"}
 
 var kind := "crimson"
 var root: Node3D
@@ -21,7 +21,7 @@ var flash := false
 
 func _init(p_kind := "crimson") -> void:
 	kind = p_kind
-	Gfx.blob(self, 1.7 if kind == "scarab_king" else 0.85)
+	Gfx.blob(self, 1.7 if kind in ["scarab_king", "thorn_sovereign"] else 0.85)
 	root = Gfx.pivot(self)
 	body = Gfx.pivot(root)
 	match kind:
@@ -34,6 +34,7 @@ func _init(p_kind := "crimson") -> void:
 		"sphere": _sphere()
 		"echo": _echo()
 		"scarab_king": _king()
+		"thorn_sovereign": _thorn()
 	_gather(body)
 	eyes_only = Gfx.pivot(root, Vector3(0, 0.45, 0))
 	for side in [-1, 1]:
@@ -156,6 +157,28 @@ func _king() -> void:
 		var cube := _m(Gfx.box(Vector3(0.17, 0.17, 0.17), purple), p, 0.9)
 		cube.rotation = Vector3(0.7, 0.6, 0.5)
 
+func _thorn() -> void:
+	var stem := Color(0.16, 0.36, 0.14)
+	var bloom := Color(0.62, 0.08, 0.40)
+	var thorn := Color(0.86, 0.80, 0.52)
+	_m(Gfx.loft([[0.05, 0.46, 0.46, stem.darkened(0.3)], [0.45, 0.56, 0.56, stem], [0.85, 0.34, 0.34, stem.lightened(0.1)], [1.0, 0.16, 0.16, stem]], 12), Vector3.ZERO, 0.4)
+	for i in 12:
+		var a := TAU * i / 12.0
+		var spike := _m(Gfx.tube(0.07, 0.0, 0.34, thorn, 5), Vector3(cos(a) * 0.48, 0.45 + (i % 2) * 0.2, sin(a) * 0.48), 0.6)
+		spike.rotation = Vector3(sin(a) * 1.2, 0, -cos(a) * 1.2)
+	for i in 8:
+		var petal := Gfx.pivot(body, Vector3(0, 1.12, 0.05))
+		petal.rotation.y = TAU * i / 8.0
+		var leaf := _m(Gfx.loft([[0.0, 0.08, 0.04, bloom.darkened(0.3)], [0.28, 0.20, 0.05, bloom], [0.56, 0.0, 0.0, Color(0.95, 0.35, 0.55)]], 8), Vector3.ZERO, 0.5, petal)
+		leaf.rotation.x = 0.95
+	_m(Gfx.ball(0.27, 0.27, 0.27, Color(0.22, 0.05, 0.20), 14, 10), Vector3(0, 1.22, 0), 0.6)
+	for side in [-1, 1]:
+		_eye(body, Vector3(side * 0.12, 1.28, 0.24), Color(1.0, 0.82, 0.15), 0.085)
+		for i in 2:
+			var root_leg := Gfx.pivot(body, Vector3(side * 0.44, 0.22, 0.25 - i * 0.5))
+			_m(Gfx.tube(0.10, 0.02, 0.55, stem.darkened(0.2), 6), Vector3.ZERO, 0.3, root_leg).rotation.z = -side * 2.0
+			parts.append(root_leg)
+
 func face(dir: Vector2i) -> void:
 	if dir != Vector2i.ZERO:
 		target_yaw = atan2(dir.x, dir.y)
@@ -169,11 +192,13 @@ func set_mode(m: String, p_flash := false) -> void:
 	eyes_only.visible = m == "retreat"
 	var override: Material = null
 	if m == "frightened":
-		override = Gfx.mat("", Color(0.85, 0.9, 1.0) if p_flash else Color(0.25, 0.35, 1.0), 0.4)
+		override = Gfx.mat("", Color(0.92, 0.95, 1.0) if p_flash else Color(0.16, 0.34, 1.0), 0.5, 0.0, Vector2.ZERO, 0.0, 1.0)
 	elif m == "stunned":
 		override = Gfx.mat("", Color(1.0, 0.9, 0.45), 0.8)
 	for pair in meshes:
-		pair[0].material_override = override if override != null else pair[1]
+		# Eyes and other self-lit parts stay, so a blue hunter still has a face.
+		var lit: bool = float(pair[1].get_shader_parameter("emissive")) >= 1.0
+		pair[0].material_override = override if override != null and not lit else pair[1]
 
 func _process(dt: float) -> void:
 	clock += dt

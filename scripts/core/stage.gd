@@ -19,7 +19,7 @@ const ENEMIES := {
 	"c": "crimson", "z": "azure", "v": "violet", "m": "amber",
 	"g": "guard", "s": "sphere", "e": "echo", "w": "watcher",
 }
-const OTHER := " KEXPQOk"
+const OTHER := " KEXPQOkt"
 const POWER_NAMES := ["", "Radiance", "Discernment", "Compassion", "Transformation",
 	"Equilibrium", "Continuity", "Liberation"]
 

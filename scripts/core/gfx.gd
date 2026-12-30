@@ -118,8 +118,8 @@ static func sky(top: Color, horizon: Color, ground: Color, stars: float, shapes:
 
 # ------------------------------------------------------------- materials
 
-static func mat(texture := "", tint := Color.WHITE, gloss := 0.0, emissive := 0.0, scroll := Vector2.ZERO, wobble := 0.0) -> ShaderMaterial:
-	var key := "%s|%s|%s|%s|%s|%s" % [texture, tint, gloss, emissive, scroll, wobble]
+static func mat(texture := "", tint := Color.WHITE, gloss := 0.0, emissive := 0.0, scroll := Vector2.ZERO, wobble := 0.0, solid := 0.0) -> ShaderMaterial:
+	var key := "%s|%s|%s|%s|%s|%s|%s" % [texture, tint, gloss, emissive, scroll, wobble, solid]
 	if _mat.has(key):
 		return _mat[key]
 	var m := ShaderMaterial.new()
@@ -131,6 +131,7 @@ static func mat(texture := "", tint := Color.WHITE, gloss := 0.0, emissive := 0.
 	m.set_shader_parameter("emissive", emissive)
 	m.set_shader_parameter("scroll", scroll)
 	m.set_shader_parameter("wobble", wobble)
+	m.set_shader_parameter("solid", solid)
 	_mat[key] = m
 	return m
 

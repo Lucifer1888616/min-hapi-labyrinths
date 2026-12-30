@@ -1,0 +1,99 @@
+{
+ "id": "w2boss",
+ "name": "The Thorn Sovereign",
+ "theme": "grove",
+ "music": "boss",
+ "par": 150,
+ "power_note": "Boss",
+ "boss_ankhs": [
+  [
+   1,
+   1
+  ],
+  [
+   17,
+   1
+  ]
+ ],
+ "boss_anchors": [
+  [
+   [
+    9,
+    1
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    17,
+    7
+   ]
+  ],
+  [
+   [
+    9,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    1,
+    9
+   ]
+  ]
+ ],
+ "rows": [
+  "###################",
+  "#A...............A#",
+  "#.##.##.#.#.##.##.#",
+  "#.................#",
+  "#.##.#.#.#.#.#.##.#",
+  "#....#...t...#....#",
+  "#.##.###.#.###.##.#",
+  "#N...............N#",
+  "#.##.#.#.#.#.#.##.#",
+  "#....#...4...#....#",
+  "#.####.#.#.#.####.#",
+  "#L......7K.......L#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Thorn Sovereign",
+   "text": "ALL THAT GROWS HERE GROWS FROM ME. I HAVE NO ROOT BUT MYSELF."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "It does have roots: the black anchors. Take the hands, then break every anchor."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Its brambles will wall your roads until you take the fourth hand. When nothing feeds it, touch it. Three times."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Thorn Sovereign",
+   "text": "...I was a seed. Someone planted me."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "And someone tended them, and someone taught the tender. Grow again, little one."
+  },
+  {
+   "who": "Khepru",
+   "text": "( a green leaf-glyph )  Grow... kind."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "Your second word and your third. Well grown, Khepru."
+  }
+ ]
+}

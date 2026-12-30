@@ -16,6 +16,9 @@ Khepru; the Labyrinths of Separation; Logos Sparks, Radiant Ankhs, Sacred
 Scarabs, Emerald Lotus, Pleiadian Crystals; the hunters by name; the Scarab King;
 all World I stage names and dialogue.
 
+World II adds the Gardener, the four courts and the **Thorn Sovereign**. The brief
+names no boss for World II, so the Sovereign is wholly new.
+
 ## Points for the author to decide
 1. **AION-7** is, in the volumes and your other games, an archivist who turns
    against the Saturnian Dominion. The brief lists AION-7 as a boss. Proposal:

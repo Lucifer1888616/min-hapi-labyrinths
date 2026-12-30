@@ -1,5 +1,16 @@
 # Development log
 
+## 0.2.0 — World II, Gardens of the Seven Arms
+
+- Four courts (two seals and teleports; cages and thorns; hidden walls and fire;
+  two realities and anchors) and the Thorn Sovereign, who plants brambles and is
+  exposed only when every anchor is broken.
+- Frightened hunters are now solid blue with their eyes kept.
+- Tested as World I was: the autoplayer finishes the courts without hunters and
+  beats the Sovereign while invulnerable. Balance is untested.
+- World II uses the existing garden, sanctum and boss music.
+- The test script now fails when a check fails.
+
 ## 0.1.0 — World I vertical slice
 
 ### Done and tested (`tools/test.sh`)
@@ -16,7 +27,7 @@
 - The exported Linux build loads and runs all eight stages.
 
 ### Not yet built
-- Worlds II–XII and eleven of the twelve bosses. Boss Rush (needs more bosses).
+- Worlds III–XII and eleven of the twelve bosses named in the brief. Boss Rush (needs more bosses).
 - Ice and teleports exist as mechanics but have no campaign stage. Moving
   platforms and gravity switching do not exist.
 - Camera zones are supported by the format but no stage uses them; there is no
@@ -43,5 +54,4 @@
 
 ### Next
 1. Playtest World I and tune speeds, radiance time and the boss.
-2. World II, one sanctuary per hand, reusing the power mechanics.
-3. World III (ice already works) with moving platforms.
+2. World III (ice already works) with moving platforms.

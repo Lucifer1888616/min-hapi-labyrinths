@@ -140,6 +140,10 @@ func _events() -> void:
 			"boss_telegraph": Sound.sfx("telegraph")
 			"boss_charge": Sound.sfx("charge")
 			"boss_thud": Sound.sfx("thud")
+			"thorn_grow": Sound.sfx("push", 1.4)
+			"boss_exposed":
+				Sound.sfx("stun")
+				hud.flash("The anchors are broken. Touch it!", 2.5)
 			"boss_stunned":
 				Sound.sfx("stun")
 				hud.flash("Dazed! Touch him!", 2.5)

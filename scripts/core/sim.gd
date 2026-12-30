@@ -51,6 +51,8 @@ var enemies: Array[Actor] = []
 var boss: Actor = null
 var boss_hp := 3
 var obelisk_regrow := {}     # cell -> seconds
+var thorns: Array[Vector2i] = []   # planted by the Thorn Sovereign
+var thorn_t := 0.0
 var powers := {}             # int -> true
 var phase := 0
 var radiant := 0.0
@@ -106,9 +108,9 @@ func setup(p_stage: Stage, p_difficulty := "guardian", p_opts := {}) -> Sim:
 				"P": plates.a.append(c)
 				"Q": plates.b.append(c)
 				"O": teleports.append(c)
-				"k":
+				"k", "t":
 					boss = Actor.new()
-					boss.kind = "scarab_king"
+					boss.kind = "scarab_king" if ch == "k" else "thorn_sovereign"
 					boss.cell = c
 					boss.home = c
 					boss.state = "roam"
@@ -196,6 +198,9 @@ func can_move(a: Actor, d: Vector2i, allow_push: bool) -> bool:
 		return false
 	var n := wrap_cell(a.cell + d)
 	var is_player := a.kind == "khepru"
+	# The Sovereign walks freely through the thorns it plants.
+	if a.kind == "thorn_sovereign" and tile(n) == Stage.T.THORN:
+		return true
 	if not open_cell(n, is_player):
 		return false
 	if block_at(n) >= 0:
@@ -445,7 +450,7 @@ func _update_gates() -> void:
 
 # ---------------------------------------------------------------- enemies
 
-func distance_field(from: Vector2i, is_player := false) -> PackedInt32Array:
+func distance_field(from: Vector2i, is_player := false, through_thorns := false) -> PackedInt32Array:
 	var dist := PackedInt32Array()
 	dist.resize(w * h)
 	dist.fill(99999)
@@ -458,7 +463,7 @@ func distance_field(from: Vector2i, is_player := false) -> PackedInt32Array:
 		head += 1
 		for d in DIRS:
 			var n := wrap_cell(c + d)
-			if dist[idx(n)] == 99999 and open_cell(n, is_player) and block_at(n) < 0:
+			if dist[idx(n)] == 99999 and (open_cell(n, is_player) or (through_thorns and tile(n) == Stage.T.THORN)) and block_at(n) < 0:
 				dist[idx(n)] = dist[idx(c)] + 1
 				queue.append(n)
 	return dist
@@ -621,6 +626,9 @@ func _move_boss(dt: float) -> void:
 	var rage := 3 - boss_hp
 	b.timer -= dt
 	var p := _target_player(b)
+	if b.kind == "thorn_sovereign":
+		_move_thorn(b, p, dt, rage)
+		return
 	match b.state:
 		"roam":
 			_advance(b, dt, (2.0 + rage * 0.35) * DIFFICULTY[difficulty].enemy, _decide_boss)
@@ -642,6 +650,67 @@ func _move_boss(dt: float) -> void:
 				b.timer = 3.0
 				emit("boss_recover", b.cell)
 
+## Creeps after Khepru, leaving thorns behind. It has no weak point until every
+## black anchor feeding it is broken.
+func _move_thorn(b: Actor, p: Actor, dt: float, rage: int) -> void:
+	if b.state == "stunned":
+		if b.timer <= 0.0:
+			b.state = "roam"
+			_raise_anchors()
+			emit("boss_recover", b.cell)
+		return
+	if anchors_left == 0:
+		b.state = "stunned"
+		b.dir = NONE
+		b.timer = 9.0 - rage
+		emit("boss_exposed", b.cell)
+		return
+	var was := b.cell
+	_advance(b, dt, (1.7 + rage * 0.3) * DIFFICULTY[difficulty].enemy,
+		func(a: Actor): _decide_enemy_like(a, p.cell if p != null else a.home))
+	thorn_t += dt
+	if b.cell != was and thorn_t >= 2.4 - rage * 0.5:
+		_plant_thorn(was)
+
+func _plant_thorn(c: Vector2i) -> void:
+	if tile(c) != Stage.T.FLOOR or items.get(c, "spark") != "spark" or block_at(c) >= 0 \
+			or players.any(func(q): return q.cell == c or wrap_cell(q.cell + q.dir) == c):
+		return
+	thorn_t = 0.0
+	terrain[idx(c)] = Stage.T.THORN
+	thorns.append(c)
+	emit("thorn_grow", c)
+	while thorns.size() > 10:
+		var old: Vector2i = thorns.pop_front()
+		if tile(old) == Stage.T.THORN:
+			terrain[idx(old)] = Stage.T.FLOOR
+			emit("thorn_wither", old)
+
+## The anchors for the current phase: the stage's own, then "boss_anchors".
+func _raise_anchors() -> void:
+	var cells: Array[Vector2i] = []
+	var phase_index := 3 - boss_hp
+	if phase_index == 0:
+		for y in h:
+			for x in w:
+				if stage.char_at(x, y) == "N":
+					cells.append(Vector2i(x, y))
+	else:
+		var sets: Array = stage.data.get("boss_anchors", [])
+		if not sets.is_empty():
+			for a in sets[mini(phase_index - 1, sets.size() - 1)]:
+				cells.append(Vector2i(int(a[0]), int(a[1])))
+	for c in cells:
+		if items.has(c) and items[c] == "anchor":
+			continue
+		if tile(c) == Stage.T.THORN:
+			terrain[idx(c)] = Stage.T.FLOOR
+			thorns.erase(c)
+			emit("thorn_wither", c)
+		items[c] = "anchor"
+		anchors_left += 1
+		emit("item_spawn", c, {"item": "anchor"})
+
 func _decide_boss(b: Actor) -> void:
 	var p := _target_player(b)
 	if p != null and b.timer <= 0.0 and _sees(b, p):
@@ -650,7 +719,7 @@ func _decide_boss(b: Actor) -> void:
 	_decide_enemy_like(b, p.cell if p != null else b.home)
 
 func _decide_enemy_like(b: Actor, goal: Vector2i) -> void:
-	var field := distance_field(goal)
+	var field := distance_field(goal, false, b.kind == "thorn_sovereign")
 	var choice := NONE
 	var cd := 1000000
 	for d in DIRS:
@@ -713,6 +782,8 @@ func _boss_struck(p: Actor) -> void:
 		if not items.has(c):
 			items[c] = "ankh"
 			emit("item_spawn", c, {"item": "ankh"})
+	if boss.kind == "thorn_sovereign":
+		_raise_anchors()
 
 # ---------------------------------------------------------------- outcomes
 
@@ -774,6 +845,11 @@ func _hurt(p: Actor) -> void:
 		e.dir = NONE
 		e.state = "regen"
 		e.timer = 1.5 + 1.5 * e.index
+	for c in thorns:
+		if tile(c) == Stage.T.THORN:
+			terrain[idx(c)] = Stage.T.FLOOR
+			emit("thorn_wither", c)
+	thorns.clear()
 	if boss != null:
 		boss.cell = boss.home
 		boss.t = 0.0

@@ -72,7 +72,7 @@ func _draw() -> void:
 	if sim.boss != null:
 		for i in 3:
 			draw_rect(Rect2(w / 2 - 66 + i * 46, 456, 40, 10), Color(0.7, 0.2, 0.9) if i < sim.boss_hp else Color(0.15, 0.1, 0.2))
-		_text(Vector2(w / 2 - 120, 452), "THE CORRUPTED SCARAB KING", 11, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 240)
+		_text(Vector2(w / 2 - 120, 452), String(EnemyModel.NAMES[sim.boss.kind]).to_upper(), 11, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER, 240)
 	else:
 		_text(Vector2(10, 472), title, 11, Color(0.85, 0.88, 0.95))
 	if sim.powers.has(6):

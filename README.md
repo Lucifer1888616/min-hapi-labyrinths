@@ -14,13 +14,14 @@ of the seven-armed Goddess Min-Hapi.
 
 [How to start each one](downloads/README.md). The Windows and macOS builds have not been tested yet.
 
-**Version 0.1.0 — a playable vertical slice.** World I is complete. Worlds II–XII
-are not built. See `documentation/DEVLOG.md` for exactly what exists.
+**Source version 0.2.0:** Worlds I and II are built; Worlds III–XII are not.
+The downloads above are still 0.1.0 (World I only). See `documentation/DEVLOG.md` for exactly what exists.
 
 ## In this version
 
 - World I, *Sanctuary of the Emerald Nile*: four stages, the Corrupted Scarab
   King, and a secret stage (find three Sacred Scarabs).
+- World II, *Gardens of the Seven Arms*: four courts and the Thorn Sovereign.
 - All seven powers of the Goddess, eight kinds of hunter, plates, blocks, gates,
   hidden walls, teleports, ice and overlapping realities.
 - Classic Labyrinth, Endless Multiverse, Time Trial, Scarab Challenge, and local

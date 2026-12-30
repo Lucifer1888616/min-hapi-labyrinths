@@ -1,0 +1,41 @@
+{
+ "id": "w2s1",
+ "name": "Court of Twin Seals",
+ "theme": "grove",
+ "music": "garden",
+ "par": 130,
+ "power_note": "Teleports and two seals",
+ "rows": [
+  "###################",
+  "#K.......#.......A#",
+  "#.###.##.#.##.###.#",
+  "#O...............O#",
+  "#.##.#.#####.#.##.#",
+  "#....#...#...#....#",
+  "###.####.#.####.###",
+  "#...#...z.c...#...#",
+  "#.#.#.##.#.##.#.#.#",
+  "#.#...#..S..#...#.#",
+  "#.#X#.###G###.#X#.#",
+  "#.#P#.###H###.#Q#.#",
+  "#.###...#E#...###.#",
+  "#L.......#.......L#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Seven courts make one garden, Khepru, one for each of my hands."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "The blue rings are doors to one another. Two seals hold the way out, and each wants its own stone."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Two locks, two keys. Nothing here opens for force alone."
+  }
+ ]
+}

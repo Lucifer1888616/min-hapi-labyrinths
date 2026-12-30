@@ -1,7 +1,9 @@
 extends Node
 ## Screen flow: title, slots, menus, stages and the backdrop behind them.
 
-const CAMPAIGN := ["w1s1", "w1s2", "w1s3", "w1s4", "w1boss"]
+const CAMPAIGN := ["w1s1", "w1s2", "w1s3", "w1s4", "w1boss", "w2s1", "w2s2", "w2s3", "w2s4", "w2boss"]
+const PER_WORLD := 5
+const BUILT_WORLDS := 2
 const WORLDS := ["Sanctuary of the Emerald Nile", "Gardens of the Seven Arms", "Hyperborean Crystal Citadel",
 	"Pleiadian Star Gardens", "Subterranean Agartha", "Martian Empire", "Mantid Dream Laboratory", "Terran Enclosure",
 	"Orion Free Systems", "Ocean of Conditioned Worlds", "Saturnian Dominion", "Heart of the Black Cube"]
@@ -14,6 +16,7 @@ var rebinding := ""
 var endless := {"depth": 1, "score": 0, "seed": 0}
 var multi := {"players": 2, "kind": 0}
 var last_menu := "menu"
+var world := 0
 
 func _ready() -> void:
 	add_child(layer)
@@ -193,11 +196,15 @@ func _screen_worlds(root: Control, _a: Variant) -> void:
 	root.set_meta("back", "menu")
 	var items: Array = []
 	for i in WORLDS.size():
-		var b := UI.button("%d. %s" % [i + 1, WORLDS[i]] + ("" if i == 0 else "  (sealed)"), func(): show_screen("stages"), 340)
-		b.disabled = i > 0
+		var open: bool = i < BUILT_WORLDS and unlocked(i * PER_WORLD)
+		var note := "" if open else ("  (clear World %d)" % i if i < BUILT_WORLDS else "  (sealed)")
+		var b := UI.button("%d. %s%s" % [i + 1, WORLDS[i], note], func():
+			world = i
+			show_screen("stages"), 340)
+		b.disabled = not open
 		b.add_theme_font_size_override("font_size", 13)
 		items.append(b)
-	items.append(UI.label("Worlds II-XII are not built yet.", 11, Color(0.7, 0.75, 0.9)))
+	items.append(UI.label("Worlds III-XII are not built yet.", 11, Color(0.7, 0.75, 0.9)))
 	UI.panel(root, "Worlds", items, 340, true)
 
 func unlocked(i: int) -> bool:
@@ -207,13 +214,16 @@ func _screen_stages(root: Control, _a: Variant) -> void:
 	root.set_meta("back", "worlds")
 	last_menu = "stages"
 	var items: Array = []
-	for i in CAMPAIGN.size():
+	for i in range(world * PER_WORLD, (world + 1) * PER_WORLD):
 		var st := load_stage(CAMPAIGN[i])
 		var rec: Dictionary = Save.data.stages.get(CAMPAIGN[i], {})
 		var b := UI.button("%s  %s" % [st.data.name, "*".repeat(int(rec.get("rating", 0)))], func(): play_story(i), 320)
 		b.disabled = not unlocked(i)
 		b.add_theme_font_size_override("font_size", 14)
 		items.append(b)
+	if world != 0:
+		UI.panel(root, "Seven Arms", items, 0, true)
+		return
 	var secret_open: bool = Save.data.scarabs.size() >= 3
 	var s := UI.button("The Twofold Court (secret)" if secret_open else "??? - find %d more scarabs" % (3 - Save.data.scarabs.size()), func():
 		play(load_stage("w1secret"), {"mode": "story"}), 320)
@@ -238,8 +248,7 @@ func _screen_modes(root: Control, _a: Variant) -> void:
 func _screen_pick(root: Control, mode: Variant) -> void:
 	root.set_meta("back", "modes")
 	var items: Array = []
-	for i in CAMPAIGN.size() - 1:
-		var id: String = CAMPAIGN[i]
+	for id: String in CAMPAIGN.filter(func(c): return not c.ends_with("boss")):
 		var st := load_stage(id)
 		var b := UI.button(st.data.name, func():
 			if mode == "time":
@@ -250,7 +259,7 @@ func _screen_pick(root: Control, mode: Variant) -> void:
 		items.append(b)
 	items.append(UI.label("Clear a stage in Story to open it here." if mode == "time" else
 		"One life, 100 seconds, three extra scarabs.", 11, Color(0.7, 0.75, 0.9)))
-	UI.panel(root, "Time Trial" if mode == "time" else "Scarab Challenge", items, 0, true)
+	UI.panel(root, "Time Trial" if mode == "time" else "Scarab Challenge", items, 320, true)
 
 ## A campaign stage with three more scarabs hidden in its far corners.
 func scarab_stage(id: String) -> Stage:
@@ -438,6 +447,7 @@ func play(stage: Stage, cfg: Dictionary) -> void:
 	add_child(session)
 
 func play_story(i: int) -> void:
+	world = i / PER_WORLD
 	play(load_stage(CAMPAIGN[i]), {"mode": "story", "index": i, "has_next": i < CAMPAIGN.size() - 1})
 
 func play_endless() -> void:

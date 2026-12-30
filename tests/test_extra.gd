@@ -42,6 +42,17 @@ func run(t: Object) -> void:
 	m.free()
 	k.free()
 	_mechanics(t)
+	var hunter := EnemyModel.new("crimson")
+	hunter.set_mode("frightened")
+	var blue: int = 0
+	for pair in hunter.meshes:
+		var paint: ShaderMaterial = pair[0].material_override
+		if float(paint.get_shader_parameter("solid")) == 1.0:
+			blue += 1
+		else:
+			t.check(float(paint.get_shader_parameter("emissive")) >= 1.0, "only eyes keep their colour when frightened")
+	t.check(blue > 3, "a frightened hunter's body is solid blue")
+	hunter.free()
 
 ## Features the campaign stages do not exercise yet.
 func _mechanics(t: Object) -> void:
@@ -81,3 +92,28 @@ func _mechanics(t: Object) -> void:
 		lot.set_input(0, Vector2i.RIGHT)
 		lot.step(1.0 / 60.0)
 	t.check(lot.players[0].lives == 3 and not lot.players[0].shield, "Emerald Lotus absorbs one blow")
+	_sovereign(t)
+
+## The World II boss: shielded while anchored, and each phase raises new anchors.
+func _sovereign(t: Object) -> void:
+	var s := Sim.new().setup(Stage.load_file("res://resources/stages/w2boss.json"))
+	s.powers[4] = true
+	s.powers[7] = true
+	var planted := false
+	for i in 60 * 20:
+		s.players[0].invuln = 1.0
+		s.step(1.0 / 60.0)
+		planted = planted or not s.thorns.is_empty()
+	t.check(planted and s.thorns.size() <= 10, "the Sovereign plants a limited number of thorns")
+	t.check(s.boss.state == "roam" and s.boss_hp == 3, "shielded while anchors stand")
+	for c in s.items.keys():
+		if s.items[c] == "anchor":
+			s.items.erase(c)
+	s.anchors_left = 0
+	s.step(1.0 / 60.0)
+	t.check(s.boss.state == "stunned", "exposed once the anchors are gone")
+	for i in 60 * 10:
+		s.players[0].invuln = 1.0
+		s.players[0].cell = s.players[0].home
+		s.step(1.0 / 60.0)
+	t.check(s.anchors_left == 2 and s.boss.state == "roam", "anchors return if the chance is missed")

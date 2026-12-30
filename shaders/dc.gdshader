@@ -6,6 +6,7 @@ render_mode unshaded, cull_back;
 uniform sampler2D albedo_tex : filter_linear_mipmap, repeat_enable, hint_default_white;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float gloss = 0.0;
+uniform float solid = 0.0;   // 1: paint in the tint alone, ignoring vertex colour
 uniform float emissive = 0.0;
 uniform vec2 scroll = vec2(0.0);
 uniform float wobble = 0.0;
@@ -33,7 +34,7 @@ void vertex() {
 
 void fragment() {
 	vec4 t = texture(albedo_tex, UV + scroll * TIME);
-	vec3 base = t.rgb * COLOR.rgb * tint.rgb;
+	vec3 base = mix(t.rgb * COLOR.rgb * tint.rgb, tint.rgb, solid);
 	vec3 c = mix(base * light + spec, base, emissive);
 	ALBEDO = mix(c, fog_color.rgb, fog);
 }

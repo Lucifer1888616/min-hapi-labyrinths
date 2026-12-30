@@ -15,6 +15,12 @@ const THEMES := {
 	"sanctum": {"wall": Color(0.46, 0.34, 0.66), "cap": Color(0.12, 0.66, 0.70), "trim": Color(0.96, 0.74, 0.28),
 		"floor": Color(0.42, 0.40, 0.56), "ground": Color(0.14, 0.10, 0.28), "surround": "crystal",
 		"sky": [Color(0.02, 0.02, 0.12), Color(0.24, 0.12, 0.40), Color(0.06, 0.04, 0.14)], "stars": 1.0, "shapes": "palms", "fog": Color(0.16, 0.10, 0.30)},
+	"grove": {"wall": Color(0.26, 0.50, 0.42), "cap": Color(0.62, 0.36, 0.68), "trim": Color(0.99, 0.84, 0.44),
+		"floor": Color(0.66, 0.64, 0.58), "ground": Color(0.14, 0.34, 0.26), "surround": "grass",
+		"sky": [Color(0.16, 0.10, 0.40), Color(0.96, 0.58, 0.56), Color(0.12, 0.22, 0.18)], "stars": 0.4, "shapes": "palms", "fog": Color(0.58, 0.42, 0.56)},
+	"moon": {"wall": Color(0.62, 0.70, 0.82), "cap": Color(0.18, 0.52, 0.56), "trim": Color(0.90, 0.92, 1.0),
+		"floor": Color(0.36, 0.46, 0.62), "ground": Color(0.06, 0.18, 0.34), "surround": "water",
+		"sky": [Color(0.01, 0.03, 0.14), Color(0.26, 0.40, 0.66), Color(0.03, 0.08, 0.18)], "stars": 1.0, "shapes": "palms", "fog": Color(0.16, 0.24, 0.42)},
 	"throne": {"wall": Color(0.58, 0.26, 0.26), "cap": Color(0.22, 0.14, 0.30), "trim": Color(0.98, 0.70, 0.18),
 		"floor": Color(0.62, 0.46, 0.36), "ground": Color(0.16, 0.05, 0.16), "surround": "crystal",
 		"sky": [Color(0.06, 0.0, 0.12), Color(0.72, 0.18, 0.20), Color(0.14, 0.02, 0.10)], "stars": 0.7, "shapes": "pyramids", "fog": Color(0.34, 0.08, 0.18)},
@@ -31,6 +37,7 @@ var boss_node: EnemyModel
 var item_nodes := {}
 var block_nodes: Array = []
 var dynamic := {}             # terrain cell -> node that changes
+var lotus_pads := {}
 var gate_nodes := {"a": [], "b": []}
 var exit_node: Node3D
 var deco: Array = []
@@ -72,7 +79,7 @@ func _ready() -> void:
 		n.position = world(p.pos())
 	_sync_enemies()
 	if sim.boss != null:
-		boss_node = EnemyModel.new("scarab_king")
+		boss_node = EnemyModel.new(sim.boss.kind)
 		add_child(boss_node)
 		boss_node.position = world(sim.boss.pos())
 
@@ -254,13 +261,7 @@ func _features() -> void:
 					ghost.visible = false
 					dynamic[c] = {"kind": "illusory", "node": n, "ghost": ghost, "solid": solid}
 				Stage.T.THORN:
-					var n := Gfx.pivot(self, at)
-					var rng := RandomNumberGenerator.new()
-					rng.seed = x * 31 + y
-					for i in 9:
-						var reed := Gfx.node(Gfx.tube(0.05, 0.0, rng.randf_range(0.4, 0.7), Color(0.45, 0.25, 0.5), 4), Gfx.mat(), Vector3((i % 3 - 1) * 0.3, 0, (i / 3 - 1) * 0.3), n)
-						reed.rotation = Vector3(rng.randf_range(-0.4, 0.4), 0, rng.randf_range(-0.4, 0.4))
-					dynamic[c] = {"kind": "thorn", "node": n}
+					_add_thorn(c)
 				Stage.T.HAZARD:
 					var n := Gfx.pivot(self, at)
 					Gfx.node(Gfx.quad(1.0, Color(1.0, 0.42, 0.08)), Gfx.mat("fire", Color.WHITE, 0.0, 0.9, Vector2(0.1, 0.45)), Vector3(0, 0.012, 0), n)
@@ -315,6 +316,17 @@ func _features() -> void:
 		var veil := Gfx.node(Gfx.ball(0.34, 0.34, 0.03, Color(0.4, 1.0, 0.85), 14, 8), Gfx.mat("water", Color.WHITE, 0.0, 1.0, Vector2(0.2, 0.3)), Vector3(0, 0.55, 0), exit_node)
 		veil.name = "Veil"
 		veil.visible = false
+
+func _add_thorn(c: Vector2i) -> void:
+	if dynamic.has(c):
+		return
+	var n := Gfx.pivot(self, wc(c))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = c.x * 31 + c.y
+	for i in 9:
+		var reed := Gfx.node(Gfx.tube(0.05, 0.0, rng.randf_range(0.4, 0.7), Color(0.45, 0.25, 0.5), 4), Gfx.mat(), Vector3((i % 3 - 1) * 0.3, 0, (i / 3 - 1) * 0.3), n)
+		reed.rotation = Vector3(rng.randf_range(-0.4, 0.4), 0, rng.randf_range(-0.4, 0.4))
+	dynamic[c] = {"kind": "thorn", "node": n}
 
 func _add_obelisk(c: Vector2i) -> void:
 	var n := Gfx.pivot(self, wc(c))
@@ -451,8 +463,9 @@ func handle(ev: Dictionary) -> void:
 			if dynamic.has(c):
 				dynamic[c].node.queue_free()
 				dynamic.erase(c)
-				var pad := Gfx.pivot(self, at + Vector3(0, 0.01, 0))
-				_lotus(pad, Vector3.ZERO, 0.9)
+				if not lotus_pads.has(c):
+					lotus_pads[c] = Gfx.pivot(self, at + Vector3(0, 0.01, 0))
+					_lotus(lotus_pads[c], Vector3.ZERO, 0.9)
 				burst(at, Color(0.8, 0.5, 1.0))
 		"teleport":
 			burst(at, Color(0.4, 0.9, 1.0), 14)
@@ -485,6 +498,14 @@ func handle(ev: Dictionary) -> void:
 				dynamic[o].node.queue_free()
 				dynamic.erase(o)
 			burst(wc(o), Color(1.0, 0.9, 0.4), 30, 4.0)
+		"thorn_grow":
+			_add_thorn(c)
+		"thorn_wither":
+			if dynamic.has(c):
+				dynamic[c].node.queue_free()
+				dynamic.erase(c)
+		"boss_exposed":
+			burst(at, Color(1.0, 0.9, 0.4), 30, 4.0)
 		"boss_hit":
 			burst(at, Color(0.8, 0.3, 1.0), 30, 4.0)
 		"obelisk_regrow":

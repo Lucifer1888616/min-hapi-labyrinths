@@ -1,0 +1,41 @@
+{
+ "id": "w2s4",
+ "name": "The Turning Arbor",
+ "theme": "grove",
+ "music": "sanctum",
+ "par": 150,
+ "power_note": "Continuity and Liberation",
+ "rows": [
+  "###################",
+  "#K......#6#......A#",
+  "#.####.##.##.####.#",
+  "#....a...7...b....#",
+  "#.##.a.#####.b.##.#",
+  "#N#..a.#S.C#.b..#N#",
+  "#.#.##.##a##.##.#.#",
+  "#....#...e...#....#",
+  "##bb##.##.##.##aa##",
+  "#......#...#......#",
+  "#.####.#.N.#.####.#",
+  "#.#F.b...b...a.L#.#",
+  "#.####.#.#.#.####.#",
+  "#A......z#v......E#",
+  "###################"
+ ],
+ "intro": [
+  {
+   "who": "Min-Hapi",
+   "text": "The last court is two gardens standing in one place. Press Action to pass between them."
+  },
+  {
+   "who": "Min-Hapi",
+   "text": "An echo walks here. It only repeats where you have already been."
+  }
+ ],
+ "outro": [
+  {
+   "who": "Min-Hapi",
+   "text": "Something has rooted at the heart of the garden. It feeds on the anchors."
+  }
+ ]
+}
