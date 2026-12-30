@@ -10,12 +10,11 @@ of the seven-armed Goddess Min-Hapi.
 
 | Windows (64-bit) | macOS (Intel and Apple silicon) | Linux (x86_64) |
 |:---:|:---:|:---:|
-| [**Download .zip**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.1.0-windows.zip) | [**Download .zip**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.1.0-macos.zip) | [**Download .tar.gz**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.1.0-linux.tar.gz) |
+| [**Download .zip**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.2.0-windows.zip) | [**Download .zip**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.2.0-macos.zip) | [**Download .tar.gz**](https://github.com/Lucifer1888616/min-hapi-labyrinths/raw/main/downloads/min-hapi-labyrinths-0.2.0-linux.tar.gz) |
 
 [How to start each one](downloads/README.md). The Windows and macOS builds have not been tested yet.
 
-**Source version 0.2.0:** Worlds I and II are built; Worlds III–XII are not.
-The downloads above are still 0.1.0 (World I only). See `documentation/DEVLOG.md` for exactly what exists.
+**Version 0.2.0:** Worlds I and II are built; Worlds III–XII are not. See `documentation/DEVLOG.md` for exactly what exists.
 
 ## In this version
 
